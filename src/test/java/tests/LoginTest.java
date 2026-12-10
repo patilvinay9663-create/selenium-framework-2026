@@ -95,4 +95,5 @@ public class LoginTest extends BaseTest {
         return data;
     }
  // Practising Git changes
+    // Change made directly on GitHub for Git pull practice
 }
