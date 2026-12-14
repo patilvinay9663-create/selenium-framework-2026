@@ -97,4 +97,5 @@ public class LoginTest extends BaseTest {
  // Practising Git changes
     // Change made directly on GitHub for Git pull practice
  // Practising Git feature branch
+    // autometic creating a build
 }
