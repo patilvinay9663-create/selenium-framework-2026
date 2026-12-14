@@ -88,6 +88,10 @@ public class BaseTest {
                 properties.getProperty("password"));
     }
 
+    public WebDriver getDriver() {
+        return driver;
+    }
+    
     @AfterMethod
     public void tearDown() {
 
