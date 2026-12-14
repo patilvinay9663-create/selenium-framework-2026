@@ -46,15 +46,27 @@ public class DynamicElementsTest extends BaseTest {
             ExpectedConditions.elementToBeClickable(buttonLocator)
         ).click();
 
+        // Wait until the Products page is displayed
+        By productsList = By.className("inventory_list");
+
+        wait.until(
+            ExpectedConditions.visibilityOfElementLocated(productsList)
+        );
+
         wait.until(
             ExpectedConditions.invisibilityOfElementLocated(errorLocator)
         );
 
         System.out.println("Error disappeared");
 
+        // Wait until Add to Cart button is clickable
         By addToCart = By.id("add-to-cart-sauce-labs-backpack");
-        driver.findElement(addToCart).click();
 
+        wait.until(
+            ExpectedConditions.elementToBeClickable(addToCart)
+        ).click();
+
+        // Wait until cart badge appears
         By cartBadge = By.className("shopping_cart_badge");
 
         WebElement badge = wait.until(
@@ -79,12 +91,10 @@ public class DynamicElementsTest extends BaseTest {
 
         addButton.click();
 
-        try 
-        {
+        try {
             System.out.println("Old button text: " + addButton.getText());
         }
-        catch (StaleElementReferenceException e) 
-        {
+        catch (StaleElementReferenceException e) {
 
             System.out.println("Element became stale. Locating again.");
 
@@ -95,6 +105,7 @@ public class DynamicElementsTest extends BaseTest {
             System.out.println("Updated button text: " + updatedButton.getText());
         }
     }
+
     @Test
     public void verifyDynamicLocator() {
 
@@ -103,21 +114,23 @@ public class DynamicElementsTest extends BaseTest {
         driver.findElement(By.id("user-name")).sendKeys("standard_user");
         driver.findElement(By.id("password")).sendKeys("secret_sauce");
         driver.findElement(By.id("login-button")).click();
+
         By backpackButton = By.cssSelector("button[id*='sauce-labs-backpack']");
+
         WebElement button = driver.findElement(backpackButton);
         System.out.println("Before click: " + button.getText());
 
         button.click();
+
         wait.until(ExpectedConditions.textToBePresentInElementLocated(
-                backpackButton, "Remove"
-            ));
+            backpackButton, "Remove"
+        ));
+
         WebElement updatedButton = driver.findElement(backpackButton);
 
         System.out.println("After click: " + updatedButton.getText());
-        
-        
     }
-    
+
     @Test
     public void verifyStalenessOf() {
 
@@ -145,6 +158,4 @@ public class DynamicElementsTest extends BaseTest {
 
         System.out.println("Updated button: " + removeButton.getText());
     }
-    
-    
 }

@@ -1,3 +1,4 @@
+
 package tests;
 
 import org.openqa.selenium.By;
@@ -11,30 +12,45 @@ import base.BaseTest;
 
 public class keyboardActionsTest extends BaseTest {
 
-	@Test
-	public void keyboardActionsTestm() {
+    @Test
+    public void keyboardActionsTestm() {
 
-		driver.get("https://the-internet.herokuapp.com/key_presses");
+        driver.get("https://www.saucedemo.com/");
 
-		WebElement input = driver.findElement(By.id("target"));
-		input.sendKeys("Hello Selenium");
-		
-		Actions action =new Actions(driver);
-		action.sendKeys(Keys.ENTER).perform();
-		
-		String result=driver.findElement(By.id("result")).getText();
-		System.out.println(result);
-		Assert.assertEquals(result, "You entered: ENTER");
-		
-		By resultLocator = By.id("result");
+        WebElement username = driver.findElement(By.id("user-name"));
+        WebElement password = driver.findElement(By.id("password"));
 
-		String result1 = driver.findElement(resultLocator).getText();
-		
-		action.keyDown(Keys.CONTROL).sendKeys("a").keyUp(Keys.CONTROL).perform();
-		  input.sendKeys("Java Selenium");
+        // Enter username
+        username.sendKeys("wrong_user");
 
-	        System.out.println("Keyboard actions completed");
-		
-		}
-	
+        // Select all and replace username using CTRL + A
+        Actions action = new Actions(driver);
+
+        action.click(username)
+              .keyDown(Keys.CONTROL)
+              .sendKeys("a")
+              .keyUp(Keys.CONTROL)
+              .perform();
+
+        username.sendKeys("standard_user");
+
+        // Enter password
+        password.sendKeys("secret_sauce");
+
+        // Press ENTER to submit the login form
+        password.sendKeys(Keys.ENTER);
+
+        // Verify successful login
+        boolean isProductsPageDisplayed =
+                wait.until(driver ->
+                    driver.getCurrentUrl().contains("inventory.html")
+                );
+
+        Assert.assertTrue(isProductsPageDisplayed,
+                "Login was not successful");
+
+        System.out.println("CTRL+A executed successfully");
+        System.out.println("ENTER key executed successfully");
+        System.out.println("Keyboard actions completed");
+    }
 }
