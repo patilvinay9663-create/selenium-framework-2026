@@ -32,7 +32,4 @@ pipeline {
             junit 'target/surefire-reports/*.xml'
         }
     }
-    triggers {
-    pollSCM('H/1 * * * *')
-}
 }
