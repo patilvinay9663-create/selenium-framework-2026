@@ -7,6 +7,10 @@ pipeline {
         maven 'Maven3'
     }
 
+    triggers {
+        pollSCM('H/1 * * * *')
+    }
+
     stages {
 
         stage('Checkout') {
