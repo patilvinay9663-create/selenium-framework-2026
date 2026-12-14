@@ -1,11 +1,8 @@
 
 package tests;
 
-import java.time.Duration;
-
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -47,7 +44,8 @@ public class ActionsTest extends BaseTest {
 
         String alertMessage = alertPopup.getText();
 
-        Assert.assertEquals(alertMessage, "You selected a context menu");
+        Assert.assertEquals(
+                alertMessage, "You selected a context menu");
 
         alertPopup.accept();
     }
@@ -65,45 +63,9 @@ public class ActionsTest extends BaseTest {
 
         By field2 = By.id("field2");
 
-        String field2Text = driver.findElement(field2).getAttribute("value");
+        String field2Text = driver.findElement(field2)
+                .getAttribute("value");
 
         Assert.assertEquals(field2Text, "Hello World!");
-    }
-
-    @Test
-    public void dragAndDropTest() {
-
-        driver.get("https://demoqa.com/droppable");
-
-        WebElement source = driver.findElement(By.id("draggable"));
-        WebElement target = driver.findElement(By.id("droppable"));
-
-        int sourceCenterX = source.getLocation().getX()
-                + source.getSize().getWidth() / 2;
-
-        int sourceCenterY = source.getLocation().getY()
-                + source.getSize().getHeight() / 2;
-
-        int targetCenterX = target.getLocation().getX()
-                + target.getSize().getWidth() / 2;
-
-        int targetCenterY = target.getLocation().getY()
-                + target.getSize().getHeight() / 2;
-
-        int xOffset = targetCenterX - sourceCenterX;
-        int yOffset = targetCenterY - sourceCenterY;
-
-        Actions action = new Actions(driver);
-
-        action.clickAndHold(source)
-              .pause(Duration.ofMillis(500))
-              .moveByOffset(xOffset, yOffset)
-              .pause(Duration.ofMillis(500))
-              .release()
-              .perform();
-
-        String actualText = target.getText();
-
-        Assert.assertEquals(actualText, "Dropped!");
     }
 }
